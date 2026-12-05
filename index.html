@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çin Dosyası – Videolardaki ürünler</title>
+<style>
+  :root { --bg:#120e14; --card:#1f1823; --pink:#ff4f8b; --text:#faf6f8; --muted:#b9adb7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 50% 0%, #4a1631 0%, var(--bg) 55%); color:var(--text);
+         font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; min-height:100vh; }
+  main { max-width:480px; margin:0 auto; padding:40px 18px 60px; }
+  .tag { display:inline-block; background:var(--pink); color:#fff; font-weight:800; padding:8px 16px; border-radius:999px; letter-spacing:.5px; }
+  h1 { font-size:26px; margin:18px 0 6px; }
+  .sub { color:var(--muted); margin:0 0 26px; }
+  input { width:100%; padding:14px 16px; border-radius:14px; border:1px solid #3a2f3f; background:#19131c; color:var(--text); font-size:16px; margin-bottom:18px; }
+  .card { display:flex; gap:14px; align-items:center; background:var(--card); border-radius:18px; padding:16px; margin-bottom:12px; text-decoration:none; color:inherit; border:1px solid #2d2431; }
+  .card:active { transform:scale(.99); }
+  .no { flex:0 0 46px; height:46px; border-radius:12px; background:#2c2130; display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--pink); }
+  .body { flex:1; min-width:0; }
+  .brand { font-weight:800; font-size:17px; }
+  .prod { color:var(--muted); font-size:14px; margin-top:2px; }
+  .note { font-size:13px; color:#d9cfd6; margin-top:6px; }
+  .go { flex:0 0 auto; background:var(--pink); color:#fff; font-weight:700; padding:10px 14px; border-radius:12px; font-size:14px; }
+  .soon { background:#3a2f3f; color:var(--muted); }
+  footer { color:#7d717b; font-size:12px; margin-top:28px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">ÇİN DOSYASI</span>
+  <h1>Videolardaki ürünler</h1>
+  <p class="sub" id="sub">En yeni video en üstte. Dosya numarasıyla arayabilirsin.</p>
+  <input id="q" type="search" placeholder="Marka ya da dosya no ara (ör. 1, Judydoll)">
+  <div id="list"></div>
+  <footer>Bu sayfadaki bazı linkler iş birliği / affiliate linki olabilir.</footer>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let items = [];
+function render(f) {
+  const q = (f || "").toLowerCase().trim();
+  const rows = items.filter(p => !q || String(p.no) === q || (p.marka + " " + p.urun + " " + p.kategori).toLowerCase().includes(q));
+  document.getElementById("list").innerHTML = rows.map(p => {
+    const has = p.link && p.link.startsWith("http");
+    const tagOpen = has ? `<a class="card" href="${esc(p.link)}" target="_blank" rel="noopener">` : `<div class="card">`;
+    const tagClose = has ? `</a>` : `</div>`;
+    return `${tagOpen}<div class="no">#${esc(p.no)}</div><div class="body"><div class="brand">${esc(p.marka)}</div>
+      <div class="prod">${esc(p.urun)} · ${esc(p.kategori)}</div>${p.not ? `<div class="note">${esc(p.not)}</div>` : ""}</div>
+      <span class="go ${has ? "" : "soon"}">${has ? "İncele" : "Yakında"}</span>${tagClose}`;
+  }).join("") || `<p class="sub">Sonuç yok.</p>`;
+}
+fetch("products.json?v=" + Date.now()).then(r => r.json()).then(d => {
+  items = (d.urunler || []).sort((a, b) => b.no - a.no);
+  if (d.aciklama) document.getElementById("sub").textContent = d.aciklama + " · En yeni video en üstte.";
+  render("");
+}).catch(() => { document.getElementById("list").innerHTML = '<p class="sub">Liste yüklenemedi.</p>'; });
+document.getElementById("q").addEventListener("input", e => render(e.target.value));
+</script>
+</body>
+</html>
