@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Çin Dosyası – Videolardaki ürünler</title>
+<title>The Ilham Files – Videolardaki ürünler</title>
 <style>
   :root { --bg:#120e14; --card:#1f1823; --pink:#ff4f8b; --text:#faf6f8; --muted:#b9adb7; }
   * { box-sizing:border-box; }
@@ -28,11 +28,12 @@
 </head>
 <body>
 <main>
-  <span class="tag">ÇİN DOSYASI</span>
+  <span class="tag">THE ILHAM FILES</span>
   <h1>Videolardaki ürünler</h1>
   <p class="sub" id="sub">En yeni video en üstte. Dosya numarasıyla arayabilirsin.</p>
   <input id="q" type="search" placeholder="Marka ya da dosya no ara (ör. 1, Judydoll)">
   <div id="list"></div>
+  <p class="sub" id="tt"></p>
   <footer>Bu sayfadaki bazı linkler iş birliği / affiliate linki olabilir.</footer>
 </main>
 <script>
@@ -46,12 +47,13 @@ function render(f) {
     const tagOpen = has ? `<a class="card" href="${esc(p.link)}" target="_blank" rel="noopener">` : `<div class="card">`;
     const tagClose = has ? `</a>` : `</div>`;
     return `${tagOpen}<div class="no">#${esc(p.no)}</div><div class="body"><div class="brand">${esc(p.marka)}</div>
-      <div class="prod">${esc(p.urun)} · ${esc(p.kategori)}</div>${p.not ? `<div class="note">${esc(p.not)}</div>` : ""}</div>
+      <div class="prod">${esc(p.urun)} · ${esc(p.kategori)}${p.seri ? " · " + esc(p.seri) : ""}</div>${p.not ? `<div class="note">${esc(p.not)}</div>` : ""}</div>
       <span class="go ${has ? "" : "soon"}">${has ? "İncele" : "Yakında"}</span>${tagClose}`;
   }).join("") || `<p class="sub">Sonuç yok.</p>`;
 }
 fetch("products.json?v=" + Date.now()).then(r => r.json()).then(d => {
   items = (d.urunler || []).sort((a, b) => b.no - a.no);
+  if (d.tiktok) document.getElementById("tt").innerHTML = 'TikTok: <a style="color:#ff4f8b" href="' + esc(d.tiktok) + '">@theilhamfiles</a>';
   if (d.aciklama) document.getElementById("sub").textContent = d.aciklama + " · En yeni video en üstte.";
   render("");
 }).catch(() => { document.getElementById("list").innerHTML = '<p class="sub">Liste yüklenemedi.</p>'; });

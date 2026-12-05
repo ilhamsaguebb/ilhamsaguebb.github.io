@@ -1,7 +1,7 @@
 {
-  "kanal": "Çin Dosyası",
-  "aciklama": "Türkiye'de henüz bilinmeyen Çin güzellik markaları",
-  "tiktok": "",
+  "kanal": "The Ilham Files",
+  "aciklama": "Henüz keşfedilmemiş güzellik markaları",
+  "tiktok": "https://www.tiktok.com/@theilhamfiles",
   "urunler": [
     {
       "no": 1,
@@ -10,7 +10,8 @@
       "kategori": "Makyaj",
       "not": "Douyin'in favori rimeli, 2023'ten beri dünyada 8 milyon+ adet",
       "link": "https://www.trendyol.com/judydoll/3d-curling-iron-mascara-p-1121940763",
-      "tarih": "2026-12-05"
+      "tarih": "2026-12-05",
+      "seri": "Çin Dosyası #1"
     }
   ]
 }
