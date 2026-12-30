@@ -32,12 +32,12 @@ def make(id_, cat, col, img, h, name1, name2, old, new, stamp, oldlabel, info, w
         G.make(cfg)
 
 DEALS = {
- "honor": dict(id_="d1", cat="ELEKTRONİK", col=LIME, img="deals/honor.png", h=500, name1="HONOR EARBUDS 4", name2="ANC kablosuz kulak içi kulaklık",
-               old=3999, new=1999, stamp="RESMİ MAĞAZA: YARI FİYAT", oldlabel="Diğer satıcılarda", info=["Sepette %5 ile 1.999 TL", "Satıcı: HONOR Türkiye (resmi)"], where="TRENDYOL · Link profilde", out="deals/firsat_honor.mp4"),
- "molfix": dict(id_="d2", cat="ANNE & BEBEK", col=(120, 200, 255), img="deals/molfix.png", h=400, name1="MOLFIX 6 NUMARA", name2="Extra Large · 160 adet",
-               old=1277.99, new=950.20, stamp="%26 İNDİRİM", oldlabel="Liste fiyatı", info=["Sepette fiyat · adet başı ≈5,9 TL", "Satıcı: Hayat · Pazarama"], where="Link profilde", out="deals/firsat_molfix.mp4"),
- "lrp": dict(id_="d3", cat="CİLT BAKIMI", col=GOLD, img="deals/lrp.png", h=500, name1="LA ROCHE-POSAY ANTHELIOS", name2="UVMune 400+ Anti-Dark Spots · 50 ml",
-               old=852.90, new=829, stamp="90 GÜNÜN EN DÜŞÜĞÜ", oldlabel="Önceki fiyat", info=["Trendyol: son 90 günün en düşük fiyatı", "SPF50+ · lekeli ciltler için"], where="TRENDYOL · Link profilde", out="deals/firsat_lrp.mp4"),
+ "nutella": dict(id_="d4", cat="GIDA", col=GOLD, img="deals/nutella.png", h=500, name1="NUTELLA 400 G", name2="Kakaolu fındık kreması",
+               old=240, new=199, stamp="SON 30 GÜNÜN EN DÜŞÜĞÜ", oldlabel="Önceki fiyat", info=["Satıcı: Ferrero Store (resmi)", "Kg fiyatı 497,50 TL"], where="TRENDYOL · Link profilde", out="deals/firsat_nutella.mp4"),
+ "cluedo": dict(id_="d5", cat="OYUNCAK & HOBİ", col=LIME, img="deals/cluedo.png", h=420, name1="HASBRO CLUEDO", name2="Klasik gizem kutu oyunu · 8+ yaş",
+               old=2129, new=1277.40, stamp="SEPETTE %40", oldlabel="Liste fiyatı", info=["D&R sepette fiyatı", "Satıcı: D&R"], where="D&R · Link profilde", out="deals/firsat_cluedo.mp4"),
+ "ugreen": dict(id_="d6", cat="ELEKTRONİK", col=(120, 200, 255), img="deals/ugreen.png", h=520, name1="UGREEN ZAPIX POWERBANK", name2="10.000 mAh · 30W · MagSafe kablosuz",
+               old=3549, new=2989, stamp="SON 30 GÜNÜN EN DÜŞÜĞÜ", oldlabel="Önceki fiyat", info=["Trendyol: son 30 günün en düşük fiyatı", "Satıcı: Vatan Bilgisayar (resmi satıcı)"], where="TRENDYOL · Link profilde", out="deals/firsat_ugreen.mp4"),
 }
 if __name__ == "__main__":
     d = DEALS[sys.argv[1]]
